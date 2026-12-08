@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FraudTrac — Real-Time Transaction Fraud Detector</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Navigation -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="brand">
+        <div class="brand-icon">FT</div>
+        <div>
+          <div class="brand-title">FraudTrac</div>
+          <div class="brand-sub">Transaction Fraud Detection</div>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-link active">Home</a>
+        <a href="transactions.html" class="nav-link">Transactions</a>
+      </nav>
+
+      <div class="status-pill">
+        <span class="pulse-dot"></span>
+        Engine Online
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero Overview -->
+    <section class="hero">
+      <div class="hero-content">
+        <span class="hero-eyebrow">Real-Time Payment Security</span>
+        <h1>Detect & Block Fraudulent Transactions in Milliseconds</h1>
+        <p>
+          FraudTrac continuously monitors incoming payment streams, evaluates behavioral and network risk signals, and automatically blocks high-risk transactions before settlement.
+        </p>
+        <div class="hero-actions">
+          <a href="transactions.html" class="btn btn-primary">Open Live Transactions &rarr;</a>
+        </div>
+      </div>
+
+      <div class="hero-stats">
+        <div class="mini-stat">
+          <div class="mini-stat-val mono">&lt; 15 ms</div>
+          <div class="mini-stat-lbl">Scoring Latency</div>
+        </div>
+        <div class="mini-stat">
+          <div class="mini-stat-val mono">6 Signals</div>
+          <div class="mini-stat-lbl">Real-Time Threat Vectors</div>
+        </div>
+        <div class="mini-stat">
+          <div class="mini-stat-val mono">0 – 100</div>
+          <div class="mini-stat-lbl">Normalized Risk Scale</div>
+        </div>
+        <div class="mini-stat">
+          <div class="mini-stat-val mono">3 Tiers</div>
+          <div class="mini-stat-lbl">Automated Policy Actions</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Grading Metrics Section -->
+    <div class="section-header">
+      <h2>Transaction Grading Metrics</h2>
+      <p>Every incoming payment is scored across six weighted risk dimensions in real time.</p>
+    </div>
+
+    <section class="grid-3">
+      <article class="card">
+        <div class="metric-top">
+          <span class="metric-title">1. Amount Deviation</span>
+          <span class="metric-weight mono">Max +28 pts</span>
+        </div>
+        <p>Flags sudden spikes above cardholder baseline spend (₹1,25,000+ moderate anomaly; ₹3,35,000+ severe outlier).</p>
+      </article>
+
+      <article class="card">
+        <div class="metric-top">
+          <span class="metric-title">2. Geolocation Mismatch</span>
+          <span class="metric-weight mono">Max +24 pts</span>
+        </div>
+        <p>Detects impossible travel or cross-border IP/BIN mismatches between billing country and payment origin.</p>
+      </article>
+
+      <article class="card">
+        <div class="metric-top">
+          <span class="metric-title">3. Network &amp; Device Trust</span>
+          <span class="metric-weight mono">Max +22 pts</span>
+        </div>
+        <p>Identifies unrecognized device fingerprints, Tor exit nodes, data-center proxies, and anonymized VPNs.</p>
+      </article>
+
+      <article class="card">
+        <div class="metric-top">
+          <span class="metric-title">4. Transaction Velocity</span>
+          <span class="metric-weight mono">Max +20 pts</span>
+        </div>
+        <p>Captures rapid burst attempts within a rolling 10-minute window indicative of automated card testing.</p>
+      </article>
+
+      <article class="card">
+        <div class="metric-top">
+          <span class="metric-title">5. Merchant Category Risk</span>
+          <span class="metric-weight mono">Max +16 pts</span>
+        </div>
+        <p>Applies higher scrutiny to high-liquidation MCCs such as crypto exchanges, wire transfers, and luxury goods.</p>
+      </article>
+
+      <article class="card">
+        <div class="metric-top">
+          <span class="metric-title">6. Odd-Hour Activity</span>
+          <span class="metric-weight mono">Max +10 pts</span>
+        </div>
+        <p>Flags transactions initiated during dormant local night hours (01:00 – 05:00) outside user habit windows.</p>
+      </article>
+    </section>
+
+    <!-- Decision Thresholds -->
+    <div class="section-header">
+      <h2>Automated Risk Thresholds &amp; Actions</h2>
+      <p>Scores map directly to real-time authorization decisions.</p>
+    </div>
+
+    <section class="grid-3">
+      <article class="card tier-card-low">
+        <div class="metric-top">
+          <span class="metric-title">Low Risk (0 &ndash; 34)</span>
+          <span class="badge badge-low">APPROVED</span>
+        </div>
+        <p>Transaction aligns with historical account behavior and trusted device telemetry. Cleared immediately.</p>
+      </article>
+
+      <article class="card tier-card-med">
+        <div class="metric-top">
+          <span class="metric-title">Medium Risk (35 &ndash; 69)</span>
+          <span class="badge badge-med">REVIEW</span>
+        </div>
+        <p>Moderate anomaly detected. Routed for step-up 3DS verification or analyst queue inspection.</p>
+      </article>
+
+      <article class="card tier-card-high">
+        <div class="metric-top">
+          <span class="metric-title">High Risk (70 &ndash; 100)</span>
+          <span class="badge badge-high">FLAGGED / BLOCKED</span>
+        </div>
+        <p>Multiple high-severity fraud indicators triggered. Payment is intercepted and blocked prior to settlement.</p>
+      </article>
+    </section>
+  </main>
+</body>
+</html>
