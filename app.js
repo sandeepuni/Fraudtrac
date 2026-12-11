@@ -84,7 +84,6 @@ function scoreTransaction(tx) {
 
   return { ...tx, score, tier, status, factors, summary };
 }
-
 function generateRandomTx(forceFraud = false) {
   txCounter += 1;
   const pick = forceFraud
@@ -97,9 +96,26 @@ function generateRandomTx(forceFraud = false) {
     : Math.floor(pick.amountRange[0] + Math.random() * (pick.amountRange[1] - pick.amountRange[0]));
 
   const geoMismatch = isFraud ? Math.random() < 0.85 : Math.random() < 0.06;
+
+  // Originating from India is OK (not a mismatch); originating outside India is a mismatch
+  const indiaOrigins = [
+    "IN -> IN (OK)",
+    "IN -> US (OK)",
+    "IN -> UK (OK)",
+    "IN -> SG (OK)",
+    "IN -> AE (OK)"
+  ];
+  const nonIndiaOrigins = [
+    "US -> IN (Mismatch)",
+    "UK -> IN (Mismatch)",
+    "SG -> IN (Mismatch)",
+    "AE -> IN (Mismatch)",
+    "RO -> US (Mismatch)"
+  ];
+
   const route = geoMismatch
-    ? (Math.random() < 0.5 ? "RO -> US (Mismatch)" : "NG -> UK (Mismatch)")
-    : (Math.random() < 0.5 ? "US -> US (Match)" : "IN -> IN (Match)");
+    ? nonIndiaOrigins[Math.floor(Math.random() * nonIndiaOrigins.length)]
+    : indiaOrigins[Math.floor(Math.random() * indiaOrigins.length)];
 
   return scoreTransaction({
     id: "TXN-" + txCounter,
@@ -115,6 +131,7 @@ function generateRandomTx(forceFraud = false) {
     time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" })
   });
 }
+
 
 function renderKPIs() {
   const total = TRANSACTIONS.length;
@@ -329,3 +346,4 @@ setInterval(() => {
     pushTransaction(generateRandomTx(false));
   }
 }, 2600);
+
